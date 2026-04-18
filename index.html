@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartElec Agency | Digitalisation des Artisans du Bâtiment</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue-deep:#071A2E;--blue-mid:#0D3B6E;--blue-main:#1565C0;
+  --blue-bright:#2196F3;--blue-light:#64B5F6;--blue-pale:#E3F2FD;
+  --white:#FFFFFF;--off-white:#F5F9FF;--gray:#6B7A8D;
+  --dark-text:#0E1E33;--gold:#FFB300;--green:#25D366;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;color:var(--dark-text);overflow-x:hidden;background:var(--white);}
+
+/* ══ NAV ══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;background:rgba(7,26,46,0.97);backdrop-filter:blur(14px);border-bottom:1px solid rgba(33,150,243,0.12);}
+.logo{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;color:#fff;}
+.logo span{color:var(--blue-bright);}
+.nav-links{display:flex;gap:22px;list-style:none;align-items:center;}
+.nav-links a{color:rgba(255,255,255,0.72);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--blue-bright);}
+.nav-cta{background:var(--blue-bright)!important;color:#fff!important;padding:9px 20px;border-radius:7px;font-weight:600!important;}
+.nav-right{display:flex;align-items:center;gap:16px;}
+/* Language selector */
+.lang-select{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:6px 10px;border-radius:6px;font-size:.8rem;cursor:pointer;outline:none;font-family:'DM Sans',sans-serif;}
+.lang-select option{background:#0D3B6E;color:#fff;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;}
+@media(max-width:820px){
+  .nav-links{display:none;position:fixed;top:56px;left:0;right:0;background:rgba(7,26,46,0.98);flex-direction:column;padding:20px 5%;gap:0;border-bottom:1px solid rgba(33,150,243,0.15);}
+  .nav-links.open{display:flex;}
+  .nav-links li{border-bottom:1px solid rgba(255,255,255,0.06);}
+  .nav-links a{padding:14px 0;display:block;font-size:1rem;}
+  .hamburger{display:flex;}
+}
+
+/* ══ PARALLAX BASE ══ */
+.parallax-section{position:relative;overflow:hidden;}
+.parallax-bg{position:absolute;inset:-20%;width:100%;height:140%;background-attachment:fixed;background-size:cover;background-position:center;will-change:transform;}
+.parallax-overlay{position:absolute;inset:0;}
+.parallax-content{position:relative;z-index:2;}
+
+/* ══ HERO ══ */
+.hero{
+  min-height:100vh;
+  background:var(--blue-deep);
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:50px;
+  padding:120px 5% 80px;
+  position:relative;overflow:hidden;
+}
+.hero-parallax-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1621905251189-08b45249b0c3?w=1600&q=80') center/cover no-repeat;
+  transform:translateZ(0);
+  will-change:transform;
+  opacity:0.08;
+}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 55% at 75% 45%,rgba(21,101,192,.5) 0%,transparent 65%),radial-gradient(ellipse 35% 50% at 15% 80%,rgba(33,150,243,.2) 0%,transparent 60%);z-index:1;}
+.hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(33,150,243,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(33,150,243,.04) 1px,transparent 1px);background-size:56px 56px;z-index:1;}
+.hero-text{position:relative;z-index:2;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(33,150,243,.14);border:1px solid rgba(33,150,243,.35);color:var(--blue-light);padding:7px 16px;border-radius:100px;font-size:.75rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:22px;}
+.hero-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--blue-bright);box-shadow:0 0 8px var(--blue-bright);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3.6rem);font-weight:800;line-height:1.1;color:#fff;margin-bottom:20px;}
+.hero h1 em{font-style:normal;color:var(--blue-bright);}
+.hero-desc{color:rgba(255,255,255,.65);font-size:.98rem;line-height:1.8;max-width:460px;margin-bottom:34px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{background:var(--blue-bright);color:#fff;padding:13px 28px;border-radius:8px;font-weight:600;font-size:.9rem;text-decoration:none;display:inline-block;box-shadow:0 8px 24px rgba(33,150,243,.32);transition:all .25s;}
+.btn-primary:hover{background:var(--blue-light);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:#fff;padding:13px 28px;border-radius:8px;font-weight:600;font-size:.9rem;text-decoration:none;display:inline-block;border:1.5px solid rgba(255,255,255,.22);transition:all .25s;}
+.btn-outline:hover{border-color:var(--blue-bright);color:var(--blue-bright);}
+.hero-visual{position:relative;z-index:2;}
+.hero-img-wrap{border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55);position:relative;transition:transform .1s ease-out;}
+.hero-img-wrap img{width:100%;height:420px;object-fit:cover;display:block;filter:brightness(.88) saturate(1.1);}
+.hero-img-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(21,101,192,.18) 0%,transparent 55%);}
+.hero-stats{position:absolute;bottom:-20px;left:-20px;background:#fff;border-radius:14px;padding:14px 20px;display:flex;gap:20px;box-shadow:0 16px 48px rgba(0,0,0,.18);}
+.stat-item{text-align:center;}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--blue-main);}
+.stat-label{font-size:.68rem;color:var(--gray);margin-top:2px;font-weight:500;}
+
+/* ══ STATS BAND ══ */
+.stats-band{background:var(--blue-main);padding:40px 5%;}
+.stats-band-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;}
+.sb-num{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:#fff;}
+.sb-label{color:rgba(255,255,255,.7);font-size:.85rem;margin-top:4px;}
+
+/* ══ SECTIONS BASE ══ */
+section{padding:70px 5%;}
+.section-tag{display:inline-block;background:var(--blue-pale);color:var(--blue-main);padding:5px 14px;border-radius:100px;font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;line-height:1.2;margin-bottom:14px;}
+.section-sub{color:var(--gray);font-size:.95rem;line-height:1.75;max-width:540px;}
+.center{text-align:center;}.center .section-sub{margin:0 auto;}
+
+/* ══ PARALLAX BANNER (problème) ══ */
+.parallax-banner{
+  position:relative;overflow:hidden;
+  padding:90px 5%;
+  min-height:420px;display:flex;align-items:center;
+}
+.parallax-banner .pb-bg{
+  position:absolute;inset:-30%;
+  width:160%;height:160%;
+  background:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80') center/cover no-repeat;
+  background-attachment:fixed;
+  will-change:transform;
+}
+.parallax-banner .pb-overlay{position:absolute;inset:0;background:rgba(7,26,46,0.82);}
+.parallax-banner .pb-content{position:relative;z-index:2;max-width:600px;}
+.parallax-banner .section-tag{background:rgba(33,150,243,.2);color:var(--blue-light);}
+.parallax-banner .section-title{color:#fff;}
+.parallax-banner .section-sub{color:rgba(255,255,255,.6);}
+.problem-points{margin-top:28px;display:flex;flex-direction:column;gap:14px;}
+.problem-point{display:flex;align-items:flex-start;gap:12px;background:rgba(255,255,255,.08);border-radius:12px;padding:16px 18px;border-left:4px solid var(--blue-bright);backdrop-filter:blur(4px);}
+.problem-point .icon{font-size:1.3rem;flex-shrink:0;margin-top:2px;}
+.problem-point h4{font-weight:700;font-size:.9rem;margin-bottom:4px;color:#fff;}
+.problem-point p{color:rgba(255,255,255,.6);font-size:.82rem;line-height:1.6;}
+
+/* ══ MÉTIERS ══ */
+.metiers{background:var(--white);}
+.metiers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;}
+.metier-card{border-radius:14px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.08);transition:transform .3s,box-shadow .3s;background:#fff;border:1px solid rgba(0,0,0,.06);}
+.metier-card:hover{transform:translateY(-6px);box-shadow:0 20px 45px rgba(21,101,192,.14);}
+.metier-card img{width:100%;height:210px;object-fit:cover;display:block;}
+.metier-card-body{padding:20px;}
+.metier-card-body h3{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:7px;}
+.metier-card-body p{color:var(--gray);font-size:.83rem;line-height:1.65;}
+.metier-tag{display:inline-block;margin-top:12px;background:var(--blue-pale);color:var(--blue-main);padding:4px 11px;border-radius:100px;font-size:.7rem;font-weight:700;}
+
+/* ══ SERVICES (parallax bg) ══ */
+.services{position:relative;overflow:hidden;padding:80px 5%;}
+.services .svc-bg{
+  position:absolute;inset:-30%;
+  width:160%;height:160%;
+  background:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80') center/cover no-repeat;
+  background-attachment:fixed;
+  opacity:0.07;
+  will-change:transform;
+}
+.services .svc-solid{position:absolute;inset:0;background:var(--blue-deep);}
+.services-inner{position:relative;z-index:2;}
+.services .section-tag{background:rgba(33,150,243,.15);color:var(--blue-light);}
+.services .section-title{color:#fff;}
+.services .section-sub{color:rgba(255,255,255,.55);}
+.services-grid{margin-top:44px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.service-card{background:rgba(255,255,255,.05);border:1px solid rgba(33,150,243,.15);border-radius:16px;padding:26px;transition:all .25s;position:relative;overflow:hidden;}
+.service-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--blue-bright);opacity:0;transition:opacity .25s;}
+.service-card:hover{background:rgba(33,150,243,.1);border-color:rgba(33,150,243,.35);transform:translateX(3px);}
+.service-card:hover::before{opacity:1;}
+.service-icon{width:48px;height:48px;border-radius:12px;background:rgba(33,150,243,.15);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:16px;}
+.service-card h3{font-family:'Syne',sans-serif;font-size:.98rem;font-weight:700;color:#fff;margin-bottom:10px;}
+.service-card p{color:rgba(255,255,255,.55);font-size:.83rem;line-height:1.7;margin-bottom:14px;}
+.service-details{margin-bottom:16px;}
+.service-details li{color:rgba(255,255,255,.65);font-size:.8rem;line-height:1.6;padding:4px 0 4px 16px;position:relative;list-style:none;}
+.service-details li::before{content:'✓';position:absolute;left:0;color:var(--blue-bright);font-weight:700;}
+.btn-service{display:inline-block;background:var(--blue-bright);color:#fff;padding:10px 20px;border-radius:8px;font-size:.82rem;font-weight:600;text-decoration:none;cursor:pointer;border:none;transition:all .2s;}
+.btn-service:hover{background:var(--blue-light);}
+
+/* ══ PROCESSUS ══ */
+.process{background:var(--off-white);}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;margin-top:44px;}
+.steps::before{content:'';position:absolute;top:35px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,var(--blue-bright),var(--blue-light));z-index:0;}
+.step{text-align:center;position:relative;z-index:1;}
+.step-num{width:70px;height:70px;border-radius:50%;background:var(--blue-main);color:#fff;font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 8px 24px rgba(21,101,192,.35);border:3px solid #fff;}
+.step h4{font-family:'Syne',sans-serif;font-weight:700;font-size:.92rem;margin-bottom:7px;}
+.step p{color:var(--gray);font-size:.8rem;line-height:1.65;}
+
+/* ══ CONTRATS (parallax) ══ */
+.contrats{position:relative;overflow:hidden;padding:80px 5%;}
+.contrats .ctr-bg{
+  position:absolute;inset:-30%;
+  width:160%;height:160%;
+  background:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80') center/cover no-repeat;
+  background-attachment:fixed;
+  opacity:0.05;
+  will-change:transform;
+}
+.contrats .ctr-solid{position:absolute;inset:0;background:var(--off-white);}
+.contrats-inner{position:relative;z-index:2;}
+.contrats-grid{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.contrat-card{border-radius:14px;overflow:hidden;border:1px solid rgba(0,0,0,.08);box-shadow:0 6px 24px rgba(0,0,0,.07);transition:transform .3s,box-shadow .3s;background:#fff;}
+.contrat-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(21,101,192,.12);}
+.contrat-img{position:relative;}
+.contrat-img img{width:100%;height:170px;object-fit:cover;display:block;filter:brightness(.92);}
+.contrat-badge{position:absolute;top:10px;left:10px;background:var(--blue-main);color:#fff;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:100px;}
+.contrat-body{padding:18px;}
+.contrat-body h4{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:5px;}
+.montant{color:var(--blue-main);font-weight:800;font-size:1rem;margin-bottom:8px;}
+.contrat-body p{color:var(--gray);font-size:.78rem;line-height:1.6;}
+.artisan-tag{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:.75rem;font-weight:600;color:var(--green);}
+.artisan-tag::before{content:'✓';display:inline-block;width:16px;height:16px;background:var(--green);color:#fff;border-radius:50%;text-align:center;line-height:16px;font-size:.65rem;}
+
+/* ══ TÉMOIGNAGES ══ */
+.temoignages{background:var(--blue-pale);}
+.temo-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 34px;}
+.temo-tab{padding:9px 18px;border-radius:100px;border:1.5px solid var(--blue-bright);color:var(--blue-main);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;background:#fff;}
+.temo-tab.active,.temo-tab:hover{background:var(--blue-main);color:#fff;border-color:var(--blue-main);}
+.temo-panel{display:none;}
+.temo-panel.active{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.temo-card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 6px 22px rgba(0,0,0,.07);}
+.stars{color:var(--gold);font-size:.95rem;margin-bottom:12px;letter-spacing:2px;}
+.temo-card p{color:var(--gray);font-size:.85rem;line-height:1.75;font-style:italic;margin-bottom:16px;}
+.temo-author{display:flex;align-items:center;gap:10px;}
+.author-avatar{width:40px;height:40px;border-radius:50%;background:var(--blue-main);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;flex-shrink:0;}
+.author-name{font-weight:700;font-size:.85rem;}
+.author-job{color:var(--gray);font-size:.75rem;}
+.temo-service-badge{display:inline-block;background:var(--blue-pale);color:var(--blue-main);padding:3px 10px;border-radius:100px;font-size:.68rem;font-weight:700;margin-bottom:10px;}
+
+/* ══ CTA PARALLAX ══ */
+.cta-banner{position:relative;overflow:hidden;text-align:center;padding:90px 5%;}
+.cta-banner .cta-bg{
+  position:absolute;inset:-30%;
+  width:160%;height:160%;
+  background:url('https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=1600&q=80') center/cover no-repeat;
+  background-attachment:fixed;
+  opacity:0.12;
+  will-change:transform;
+}
+.cta-banner .cta-solid{position:absolute;inset:0;background:linear-gradient(135deg,var(--blue-mid) 0%,var(--blue-deep) 100%);}
+.cta-inner{position:relative;z-index:2;}
+.cta-banner h2{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;color:#fff;margin-bottom:14px;}
+.cta-banner p{color:rgba(255,255,255,.65);font-size:.95rem;max-width:480px;margin:0 auto 32px;line-height:1.75;}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-whatsapp{background:var(--green);color:#fff;padding:14px 28px;border-radius:8px;font-weight:700;font-size:.9rem;text-decoration:none;display:inline-flex;align-items:center;gap:9px;box-shadow:0 8px 24px rgba(37,211,102,.35);transition:all .25s;}
+.btn-whatsapp:hover{background:#1ebe5d;transform:translateY(-2px);}
+.btn-tel{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25);color:#fff;padding:14px 28px;border-radius:8px;font-weight:600;font-size:.9rem;text-decoration:none;display:inline-flex;align-items:center;gap:9px;transition:all .25s;}
+.btn-tel:hover{background:rgba(255,255,255,.18);}
+
+/* ══ CONTACT ══ */
+.contact{background:var(--white);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start;}
+.contact-info h2{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;margin-bottom:12px;}
+.contact-info p{color:var(--gray);line-height:1.75;margin-bottom:28px;}
+.contact-items{display:flex;flex-direction:column;gap:14px;}
+.contact-item{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;border:1px solid rgba(0,0,0,.07);background:var(--off-white);}
+.ci-icon{width:42px;height:42px;border-radius:10px;background:var(--blue-main);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0;}
+.contact-item h5{font-weight:700;font-size:.85rem;margin-bottom:2px;}
+.contact-item a,.contact-item span{color:var(--gray);font-size:.82rem;text-decoration:none;}
+.contact-item a:hover{color:var(--blue-bright);}
+.contact-visual{border-radius:16px;overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,.1);}
+.contact-visual img{width:100%;min-height:340px;object-fit:cover;display:block;}
+
+/* ══ FOOTER ══ */
+footer{background:var(--blue-deep);padding:44px 5% 26px;border-top:1px solid rgba(33,150,243,.1);}
+.footer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;flex-wrap:wrap;gap:20px;}
+.footer-logo{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:#fff;}
+.footer-logo span{color:var(--blue-bright);}
+.footer-tagline{color:rgba(255,255,255,.4);font-size:.78rem;margin-top:4px;}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap;}
+.footer-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.82rem;transition:color .2s;}
+.footer-links a:hover{color:var(--blue-bright);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.footer-bottom p{color:rgba(255,255,255,.3);font-size:.75rem;}
+
+/* ══ MODAL ══ */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:2000;align-items:center;justify-content:center;padding:16px;}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:20px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;padding:30px 26px;position:relative;}
+.modal-close{position:absolute;top:14px;right:16px;font-size:1.4rem;background:none;border:none;cursor:pointer;color:var(--gray);line-height:1;}
+.modal h2{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:800;margin-bottom:6px;}
+.modal-sub{color:var(--gray);font-size:.86rem;margin-bottom:20px;line-height:1.6;}
+.modal-body-info{background:var(--blue-pale);border-radius:12px;padding:16px;margin-bottom:18px;}
+.modal-body-info h4{font-weight:700;font-size:.88rem;margin-bottom:10px;color:var(--blue-main);}
+.modal-body-info li{font-size:.82rem;line-height:1.7;color:var(--dark-text);padding-left:14px;position:relative;list-style:none;}
+.modal-body-info li::before{content:'✓';position:absolute;left:0;color:var(--blue-main);font-weight:700;}
+.modal form{display:flex;flex-direction:column;gap:12px;}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-group label{font-size:.8rem;font-weight:600;color:var(--dark-text);}
+.form-group input,.form-group select,.form-group textarea{padding:10px 13px;border:1.5px solid #D0D9E8;border-radius:8px;font-size:.86rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue-bright);}
+.form-group textarea{resize:vertical;min-height:76px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.btn-submit{background:var(--green);color:#fff;padding:13px;border-radius:10px;font-weight:700;font-size:.92rem;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:all .2s;margin-top:4px;}
+.btn-submit:hover{background:#1ebe5d;transform:translateY(-1px);}
+.modal-wa-only{display:flex;flex-direction:column;gap:12px;}
+.wa-option{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:var(--off-white);border:1.5px solid #D0D9E8;text-decoration:none;transition:all .2s;}
+.wa-option:hover{border-color:var(--blue-bright);background:var(--blue-pale);}
+.wo-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.wa-option h5{font-weight:700;font-size:.86rem;margin-bottom:2px;}
+.wa-option p{font-size:.76rem;color:var(--gray);}
+
+/* ══ SCROLL REVEAL ══ */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-32px);transition:opacity .7s ease,transform .7s ease;}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(32px);transition:opacity .7s ease,transform .7s ease;}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:90px;text-align:center;}
+  .hero-desc{max-width:100%;}
+  .hero-btns{justify-content:center;}
+  .hero-visual{display:none;}
+  .contact-grid{grid-template-columns:1fr;}
+  .metiers-grid{grid-template-columns:1fr 1fr;}
+  .services-grid{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr 1fr;}
+  .steps::before{display:none;}
+  .contrats-grid{grid-template-columns:1fr 1fr;}
+  .temo-panel.active{grid-template-columns:1fr;}
+  section{padding:55px 5%;}
+  .form-row{grid-template-columns:1fr;}
+  .stats-band-grid{grid-template-columns:1fr 1fr;}
+  .parallax-banner .pb-bg,.services .svc-bg,.contrats .ctr-bg,.cta-banner .cta-bg{background-attachment:scroll;}
+}
+@media(max-width:520px){
+  .metiers-grid{grid-template-columns:1fr;}
+  .contrats-grid{grid-template-columns:1fr;}
+  .temo-tabs{gap:7px;}
+  .temo-tab{font-size:.74rem;padding:7px 12px;}
+  .modal{padding:20px 16px;}
+  .hero-stats{left:-10px;padding:12px 14px;gap:14px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ TRANSLATIONS ══ -->
+<script>
+const translations = {
+  fr:{
+    nav_metiers:"Métiers",nav_services:"Services",nav_contrats:"Contrats",nav_temo:"Témoignages",nav_contact:"Nous contacter",
+    badge:"+ de 10 ans · 8 000+ artisans",
+    h1_1:"Travaillez ",h1_em:"intelligemment",h1_2:",",h1_3:"pas seulement dur.",
+    hero_desc:"SmartElec Agency digitalise les artisans du bâtiment depuis plus de 10 ans. Électriciens, plombiers, maçons — nous vous aidons à obtenir plus de clients et à augmenter vos revenus.",
+    btn_wa:"💬 Démarrer sur WhatsApp",btn_services:"Nos services",
+    stat1:"8 000+",stat1l:"Artisans aidés",stat2:"10 ans",stat2l:"D'expérience",stat3:"4",stat3l:"Métiers couverts",
+    sb1:"8 000+",sb1l:"Artisans accompagnés",sb2:"10 ans",sb2l:"D'expertise digitale",sb3:"4",sb3l:"Métiers couverts",sb4:"100%",sb4l:"Résultats concrets",
+    prob_tag:"Le problème",prob_title:"Être compétent sur le terrain ne suffit plus.",prob_sub:"Les clients cherchent leurs artisans en ligne. Sans présence digitale, vous perdez des contrats chaque jour.",
+    p1t:"Invisibilité en ligne",p1p:"Vos clients cherchent sur Facebook, Google, WhatsApp — et ne vous trouvent pas.",
+    p2t:"Opportunités perdues",p2p:"Des contrats partent chez des concurrents mieux présentés, parfois moins compétents.",
+    p3t:"Image non professionnelle",p3p:"Sans outils adaptés, difficile d'inspirer confiance et de décrocher de gros chantiers.",
+    met_tag:"Nos métiers",met_title:"Tous les artisans du bâtiment",met_sub:"Électricien, plombier, maçon ou tout autre professionnel du bâtiment — nous avons une solution pour vous.",
+    m1:"⚡ Électriciens",m1p:"Installation, câblage, dépannage, solaire… valorisez votre expertise et attirez des clients premium.",m1t:"INSTALLATION · DÉPANNAGE",
+    m2:"🔧 Plombiers",m2p:"Réparations, canalisations, chauffe-eau… montrez vos réalisations et recevez plus de demandes.",m2t:"SANITAIRE · RÉPARATION",
+    m3:"🧱 Maçons & Construction",m3p:"Gros œuvre, carrelage, peinture… créez une vitrine digitale qui reflète la qualité de votre travail.",m3t:"GROS ŒUVRE · FINITION",
+    svc_tag:"Nos services",svc_title:"Des solutions concrètes pour évoluer",svc_sub:"Cliquez sur un service pour voir ce que vous allez recevoir et démarrer votre demande.",
+    proc_tag:"Comment ça marche",proc_title:"4 étapes simples",proc_sub:"Pas besoin d'être expert en informatique. Nous gérons tout pour vous.",
+    st1t:"Contact WhatsApp",st1p:"Vous nous écrivez. On discute de votre métier et vos objectifs.",
+    st2t:"Diagnostic gratuit",st2p:"On analyse votre situation et propose le meilleur plan d'action.",
+    st3t:"Mise en place",st3p:"On crée et configure tous vos outils digitaux rapidement.",
+    st4t:"Résultats",st4p:"Vous attirez plus de clients et développez votre activité.",
+    ctr_tag:"Preuves de résultats",ctr_title:"Des artisans qui ont décroché de gros contrats grâce à nous",ctr_sub:"En 10 ans, plus de 8 000 artisans ont transformé leur activité. Voici quelques contrats obtenus après notre accompagnement.",
+    temo_tag:"Témoignages",temo_title:"Ce que disent nos artisans",temo_sub:"Sélectionnez un service pour lire les témoignages correspondants.",
+    tab_cv:"📄 CV Professionnel",tab_dig:"📱 Mise en place digitale",tab_img:"✨ Image professionnelle",tab_ia:"🤖 Formation IA",
+    cta_title:"Prêt à travailler ",cta_em:"intelligemment",cta_title2:" ?",
+    cta_p:"Rejoignez les 8 000+ artisans qui ont transformé leur activité. Contactez-nous — gratuit et sans engagement.",
+    btn_wa2:"Nous rejoindre sur WhatsApp",btn_tel:"📞 +229 01 59 95 24 45",
+    ct_tag:"Nous contacter",ct_title:"Parlons de votre projet",ct_p:"Des questions ? Prêt à démarrer ? Contactez-nous directement.",
+    ct1t:"WhatsApp",ct1a:"Écrire maintenant",ct2t:"Téléphone",ct3t:"Zone d'intervention",ct3v:"Bénin & toute l'Afrique francophone",ct4t:"Disponibilité",ct4v:"Lundi – Samedi · 8h à 20h",
+    foot_tag:"Digitalisation des artisans du bâtiment depuis 2014",copy:"© 2025 SmartElec Agency. Tous droits réservés.",copy2:"Travailler intelligemment, pas seulement dur."
+  },
+  en:{
+    nav_metiers:"Trades",nav_services:"Services",nav_contrats:"Contracts",nav_temo:"Testimonials",nav_contact:"Contact us",
+    badge:"10+ years · 8,000+ craftsmen",
+    h1_1:"Work ",h1_em:"smart",h1_2:",",h1_3:"not just hard.",
+    hero_desc:"SmartElec Agency has been digitalizing building craftsmen for over 10 years. Electricians, plumbers, masons — we help you get more clients and increase your income.",
+    btn_wa:"💬 Start on WhatsApp",btn_services:"Our services",
+    stat1:"8,000+",stat1l:"Craftsmen helped",stat2:"10 yrs",stat2l:"Experience",stat3:"4",stat3l:"Trades covered",
+    sb1:"8,000+",sb1l:"Craftsmen supported",sb2:"10 yrs",sb2l:"Digital expertise",sb3:"4",sb3l:"Trades covered",sb4:"100%",sb4l:"Concrete results",
+    prob_tag:"The problem",prob_title:"Being skilled on the job is no longer enough.",prob_sub:"Clients search for craftsmen online. Without a digital presence, you lose contracts every day.",
+    p1t:"Online invisibility",p1p:"Your potential clients search on Facebook, Google, WhatsApp — and can't find you.",
+    p2t:"Missed opportunities",p2p:"Contracts go to better-presented competitors, sometimes less skilled than you.",
+    p3t:"Unprofessional image",p3p:"Without the right tools, it's hard to inspire trust and land big contracts.",
+    met_tag:"Our trades",met_title:"All building craftsmen",met_sub:"Electrician, plumber, mason or any building professional — we have a solution for you.",
+    m1:"⚡ Electricians",m1p:"Installation, wiring, repairs, solar… showcase your expertise and attract premium clients.",m1t:"INSTALLATION · REPAIRS",
+    m2:"🔧 Plumbers",m2p:"Repairs, pipes, water heaters… show your work and receive more requests.",m2t:"SANITARY · REPAIR",
+    m3:"🧱 Masons & Construction",m3p:"Structural work, tiling, painting… build a digital showcase that reflects your quality.",m3t:"STRUCTURAL · FINISHING",
+    svc_tag:"Our services",svc_title:"Concrete solutions to grow",svc_sub:"Click on a service to see what you'll receive and start your request.",
+    proc_tag:"How it works",proc_title:"4 simple steps",proc_sub:"No IT expertise needed. We handle everything for you.",
+    st1t:"WhatsApp contact",st1p:"You write to us. We discuss your trade and your goals.",
+    st2t:"Free diagnosis",st2p:"We analyze your situation and propose the best action plan.",
+    st3t:"Setup",st3p:"We create and configure all your digital tools quickly.",
+    st4t:"Results",st4p:"You attract more clients and grow your business.",
+    ctr_tag:"Proof of results",ctr_title:"Craftsmen who landed big contracts thanks to us",ctr_sub:"In 10 years, 8,000+ craftsmen transformed their business. Here are some contracts obtained after our support.",
+    temo_tag:"Testimonials",temo_title:"What our craftsmen say",temo_sub:"Select a service to read the corresponding testimonials.",
+    tab_cv:"📄 Professional CV",tab_dig:"📱 Digital setup",tab_img:"✨ Professional image",tab_ia:"🤖 AI Training",
+    cta_title:"Ready to work ",cta_em:"smart",cta_title2:"?",
+    cta_p:"Join 8,000+ craftsmen who transformed their business. Contact us — free and no commitment.",
+    btn_wa2:"Join us on WhatsApp",btn_tel:"📞 +229 01 59 95 24 45",
+    ct_tag:"Contact us",ct_title:"Let's talk about your project",ct_p:"Questions? Ready to start? Contact us directly.",
+    ct1t:"WhatsApp",ct1a:"Write now",ct2t:"Phone",ct3t:"Area covered",ct3v:"Benin & all French-speaking Africa",ct4t:"Availability",ct4v:"Mon – Sat · 8am to 8pm",
+    foot_tag:"Digitalizing building craftsmen since 2014",copy:"© 2025 SmartElec Agency. All rights reserved.",copy2:"Work smart, not just hard."
+  },
+  pt:{
+    nav_metiers:"Ofícios",nav_services:"Serviços",nav_contrats:"Contratos",nav_temo:"Testemunhos",nav_contact:"Contactar",
+    badge:"+ 10 anos · 8.000+ artesãos",
+    h1_1:"Trabalhe ",h1_em:"inteligentemente",h1_2:",",h1_3:"não apenas com esforço.",
+    hero_desc:"A SmartElec Agency digitaliza artesãos da construção há mais de 10 anos. Eletricistas, canalizadores, pedreiros — ajudamos a obter mais clientes e aumentar os seus rendimentos.",
+    btn_wa:"💬 Começar no WhatsApp",btn_services:"Os nossos serviços",
+    stat1:"8.000+",stat1l:"Artesãos ajudados",stat2:"10 anos",stat2l:"Experiência",stat3:"4",stat3l:"Ofícios cobertos",
+    sb1:"8.000+",sb1l:"Artesãos acompanhados",sb2:"10 anos",sb2l:"Especialização digital",sb3:"4",sb3l:"Ofícios cobertos",sb4:"100%",sb4l:"Resultados concretos",
+    prob_tag:"O problema",prob_title:"Ser competente no trabalho já não chega.",prob_sub:"Os clientes procuram artesãos online. Sem presença digital, perde contratos todos os dias.",
+    p1t:"Invisibilidade online",p1p:"Os seus clientes procuram no Facebook, Google, WhatsApp — e não o encontram.",
+    p2t:"Oportunidades perdidas",p2p:"Os contratos vão para concorrentes melhor apresentados, por vezes menos competentes.",
+    p3t:"Imagem não profissional",p3p:"Sem ferramentas adequadas, é difícil inspirar confiança e conseguir grandes obras.",
+    met_tag:"Os nossos ofícios",met_title:"Todos os artesãos da construção",met_sub:"Eletricista, canalizador, pedreiro ou qualquer profissional da construção — temos uma solução para si.",
+    m1:"⚡ Eletricistas",m1p:"Instalação, cablagem, reparações, solar… valorize a sua experiência e atraia clientes premium.",m1t:"INSTALAÇÃO · REPARAÇÃO",
+    m2:"🔧 Canalizadores",m2p:"Reparações, canos, esquentadores… mostre as suas realizações e receba mais pedidos.",m2t:"SANITÁRIO · REPARAÇÃO",
+    m3:"🧱 Pedreiros & Construção",m3p:"Obra bruta, azulejo, pintura… crie uma vitrine digital que reflita a qualidade do seu trabalho.",m3t:"OBRA BRUTA · ACABAMENTOS",
+    svc_tag:"Os nossos serviços",svc_title:"Soluções concretas para crescer",svc_sub:"Clique num serviço para ver o que vai receber e iniciar o seu pedido.",
+    proc_tag:"Como funciona",proc_title:"4 passos simples",proc_sub:"Não precisa de ser especialista em informática. Tratamos de tudo por si.",
+    st1t:"Contacto WhatsApp",st1p:"Escreve-nos. Falamos sobre o seu ofício e os seus objetivos.",
+    st2t:"Diagnóstico gratuito",st2p:"Analisamos a sua situação e propomos o melhor plano de ação.",
+    st3t:"Configuração",st3p:"Criamos e configuramos todas as suas ferramentas digitais rapidamente.",
+    st4t:"Resultados",st4p:"Atrai mais clientes e desenvolve a sua atividade.",
+    ctr_tag:"Provas de resultados",ctr_title:"Artesãos que conseguiram grandes contratos graças a nós",ctr_sub:"Em 10 anos, mais de 8.000 artesãos transformaram a sua atividade. Aqui estão alguns contratos obtidos após o nosso apoio.",
+    temo_tag:"Testemunhos",temo_title:"O que dizem os nossos artesãos",temo_sub:"Selecione um serviço para ler os testemunhos correspondentes.",
+    tab_cv:"📄 CV Profissional",tab_dig:"📱 Configuração digital",tab_img:"✨ Imagem profissional",tab_ia:"🤖 Formação IA",
+    cta_title:"Pronto para trabalhar ",cta_em:"inteligentemente",cta_title2:"?",
+    cta_p:"Junte-se aos 8.000+ artesãos que transformaram a sua atividade. Contacte-nos — gratuito e sem compromisso.",
+    btn_wa2:"Juntar-se no WhatsApp",btn_tel:"📞 +229 01 59 95 24 45",
+    ct_tag:"Contactar-nos",ct_title:"Vamos falar do seu projeto",ct_p:"Tem perguntas? Pronto para começar? Contacte-nos diretamente.",
+    ct1t:"WhatsApp",ct1a:"Escrever agora",ct2t:"Telefone",ct3t:"Área de intervenção",ct3v:"Benin & toda a África francófona",ct4t:"Disponibilidade",ct4v:"Seg – Sáb · 8h às 20h",
+    foot_tag:"Digitalização de artesãos da construção desde 2014",copy:"© 2025 SmartElec Agency. Todos os direitos reservados.",copy2:"Trabalhar inteligentemente, não apenas com esforço."
+  },
+  ar:{
+    nav_metiers:"المهن",nav_services:"الخدمات",nav_contrats:"العقود",nav_temo:"الشهادات",nav_contact:"اتصل بنا",
+    badge:"أكثر من 10 سنوات · 8000+ حرفي",
+    h1_1:"اعمل ",h1_em:"بذكاء",h1_2:"،",h1_3:"ليس بجهد فقط.",
+    hero_desc:"وكالة SmartElec تساعد حرفيي البناء على التحول الرقمي منذ أكثر من 10 سنوات. كهربائيون، سبّاكون، بنّاؤون — نساعدكم على اكتساب المزيد من العملاء وزيادة دخلكم.",
+    btn_wa:"💬 ابدأ على واتساب",btn_services:"خدماتنا",
+    stat1:"+8000",stat1l:"حرفي مُساعَد",stat2:"10 سنوات",stat2l:"خبرة",stat3:"4",stat3l:"مهن مُغطّاة",
+    sb1:"+8000",sb1l:"حرفي مُرافَق",sb2:"10 سنوات",sb2l:"خبرة رقمية",sb3:"4",sb3l:"مهن مُغطّاة",sb4:"100%",sb4l:"نتائج ملموسة",
+    prob_tag:"المشكلة",prob_title:"الكفاءة في العمل لم تعد كافية.",prob_sub:"العملاء يبحثون عن الحرفيين عبر الإنترنت. بدون حضور رقمي، تخسر عقوداً كل يوم.",
+    p1t:"غياب عبر الإنترنت",p1p:"عملاؤك المحتملون يبحثون على فيسبوك وجوجل وواتساب — ولا يجدونك.",
+    p2t:"فرص ضائعة",p2p:"العقود تذهب لمنافسين أفضل تقديماً، وأحياناً أقل كفاءة منك.",
+    p3t:"صورة غير احترافية",p3p:"بدون الأدوات المناسبة، يصعب إلهام الثقة والحصول على مشاريع كبيرة.",
+    met_tag:"مهننا",met_title:"جميع حرفيي البناء",met_sub:"كهربائي، سبّاك، بنّاء أو أي مهني في البناء — لدينا حل مناسب لك.",
+    m1:"⚡ الكهربائيون",m1p:"التركيب، الأسلاك، الإصلاح، الطاقة الشمسية… قيّم خبرتك واستقطب عملاء مميزين.",m1t:"تركيب · صيانة",
+    m2:"🔧 السبّاكون",m2p:"إصلاحات، أنابيب، سخانات مياه… أظهر إنجازاتك واستقبل المزيد من الطلبات.",m2t:"صحي · إصلاح",
+    m3:"🧱 البنّاؤون والبناء",m3p:"الأعمال الإنشائية، التبليط، الطلاء… أنشئ واجهة رقمية تعكس جودة عملك.",m3t:"إنشاء · تشطيب",
+    svc_tag:"خدماتنا",svc_title:"حلول ملموسة للنمو",svc_sub:"انقر على خدمة لمعرفة ما ستحصل عليه وبدء طلبك.",
+    proc_tag:"كيف يعمل",proc_title:"4 خطوات بسيطة",proc_sub:"لا تحتاج لخبرة في الإعلاميات. نتولى كل شيء نيابةً عنك.",
+    st1t:"تواصل عبر واتساب",st1p:"تكتب إلينا. نتحدث عن مهنتك وأهدافك.",
+    st2t:"تشخيص مجاني",st2p:"نحلل وضعك ونقترح أفضل خطة عمل.",
+    st3t:"الإعداد",st3p:"ننشئ ونضبط جميع أدواتك الرقمية بسرعة.",
+    st4t:"النتائج",st4p:"تستقطب المزيد من العملاء وتطور نشاطك.",
+    ctr_tag:"إثبات النتائج",ctr_title:"حرفيون نجحوا في الحصول على عقود كبيرة بفضلنا",ctr_sub:"في 10 سنوات، حوّل أكثر من 8000 حرفي نشاطه. إليك بعض العقود التي حصلوا عليها بعد مرافقتنا.",
+    temo_tag:"الشهادات",temo_title:"ما يقوله حرفيونا",temo_sub:"اختر خدمة لقراءة الشهادات المقابلة.",
+    tab_cv:"📄 CV احترافي",tab_dig:"📱 الإعداد الرقمي",tab_img:"✨ الصورة الاحترافية",tab_ia:"🤖 تدريب الذكاء الاصطناعي",
+    cta_title:"هل أنت مستعد للعمل ",cta_em:"بذكاء",cta_title2:"؟",
+    cta_p:"انضم إلى أكثر من 8000 حرفي حوّلوا نشاطهم. تواصل معنا — مجاني وبدون التزام.",
+    btn_wa2:"انضم إلينا على واتساب",btn_tel:"📞 +229 01 59 95 24 45",
+    ct_tag:"اتصل بنا",ct_title:"لنتحدث عن مشروعك",ct_p:"هل لديك أسئلة؟ هل أنت مستعد للبدء؟ تواصل معنا مباشرة.",
+    ct1t:"واتساب",ct1a:"اكتب الآن",ct2t:"الهاتف",ct3t:"منطقة التدخل",ct3v:"بنين وإفريقيا الفرانكوفونية",ct4t:"التوفر",ct4v:"الإثنين – السبت · 8ص إلى 8م",
+    foot_tag:"رقمنة حرفيي البناء منذ 2014",copy:"© 2025 SmartElec Agency. جميع الحقوق محفوظة.",copy2:"العمل بذكاء، ليس بجهد فقط."
+  }
+};
+
+let currentLang = 'fr';
+
+function applyLang(lang){
+  currentLang = lang;
+  const t = translations[lang];
+  const isRTL = lang === 'ar';
+  document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+  document.documentElement.lang = lang;
+  const set = (id,val) => { const el=document.getElementById(id); if(el) el.textContent=val; };
+  const setHTML = (id,val) => { const el=document.getElementById(id); if(el) el.innerHTML=val; };
+  const setHref = (id,val) => { const el=document.getElementById(id); if(el) el.href=val; };
+  set('nav-metiers',t.nav_metiers);set('nav-services',t.nav_services);
+  set('nav-contrats',t.nav_contrats);set('nav-temo',t.nav_temo);set('nav-contact',t.nav_contact);
+  set('hero-badge',t.badge);
+  setHTML('hero-h1',t.h1_1+'<em>'+t.h1_em+'</em>'+t.h1_2+'<br>'+t.h1_3);
+  set('hero-desc',t.hero_desc);set('btn-wa',t.btn_wa);set('btn-services',t.btn_services);
+  set('stat1',t.stat1);set('stat1l',t.stat1l);set('stat2',t.stat2);set('stat2l',t.stat2l);set('stat3',t.stat3);set('stat3l',t.stat3l);
+  set('sb1',t.sb1);set('sb1l',t.sb1l);set('sb2',t.sb2);set('sb2l',t.sb2l);set('sb3',t.sb3);set('sb3l',t.sb3l);set('sb4',t.sb4);set('sb4l',t.sb4l);
+  set('prob-tag',t.prob_tag);set('prob-title',t.prob_title);set('prob-sub',t.prob_sub);
+  set('p1t',t.p1t);set('p1p',t.p1p);set('p2t',t.p2t);set('p2p',t.p2p);set('p3t',t.p3t);set('p3p',t.p3p);
+  set('met-tag',t.met_tag);set('met-title',t.met_title);set('met-sub',t.met_sub);
+  set('m1',t.m1);set('m1p',t.m1p);set('m1t',t.m1t);set('m2',t.m2);set('m2p',t.m2p);set('m2t',t.m2t);set('m3',t.m3);set('m3p',t.m3p);set('m3t',t.m3t);
+  set('svc-tag',t.svc_tag);set('svc-title',t.svc_title);set('svc-sub',t.svc_sub);
+  set('proc-tag',t.proc_tag);set('proc-title',t.proc_title);set('proc-sub',t.proc_sub);
+  set('st1t',t.st1t);set('st1p',t.st1p);set('st2t',t.st2t);set('st2p',t.st2p);set('st3t',t.st3t);set('st3p',t.st3p);set('st4t',t.st4t);set('st4p',t.st4p);
+  set('ctr-tag',t.ctr_tag);set('ctr-title',t.ctr_title);set('ctr-sub',t.ctr_sub);
+  set('temo-tag',t.temo_tag);set('temo-title',t.temo_title);set('temo-sub',t.temo_sub);
+  set('tab-cv-btn',t.tab_cv);set('tab-dig-btn',t.tab_dig);set('tab-img-btn',t.tab_img);set('tab-ia-btn',t.tab_ia);
+  setHTML('cta-title',t.cta_title+'<em style="color:var(--blue-light);font-style:normal;">'+t.cta_em+'</em>'+t.cta_title2);
+  set('cta-p',t.cta_p);set('btn-wa2',t.btn_wa2);set('btn-tel',t.btn_tel);
+  set('ct-tag',t.ct_tag);set('ct-title',t.ct_title);set('ct-p',t.ct_p);
+  set('ct1t',t.ct1t);set('ct1a',t.ct1a);set('ct2t',t.ct2t);
+  set('ct3t',t.ct3t);set('ct3v',t.ct3v);set('ct4t',t.ct4t);set('ct4v',t.ct4v);
+  set('foot-tag',t.foot_tag);set('foot-copy',t.copy);set('foot-copy2',t.copy2);
+}
+</script>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Smart<span>Elec</span> Agency</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#metiers" id="nav-metiers">Métiers</a></li>
+    <li><a href="#services" id="nav-services">Services</a></li>
+    <li><a href="#contrats" id="nav-contrats">Contrats</a></li>
+    <li><a href="#temoignages" id="nav-temo">Témoignages</a></li>
+    <li><a href="#contact" class="nav-cta" id="nav-contact">Nous contacter</a></li>
+  </ul>
+  <div class="nav-right">
+    <select class="lang-select" onchange="applyLang(this.value)">
+      <option value="fr">🇫🇷 FR</option>
+      <option value="en">🇬🇧 EN</option>
+      <option value="pt">🇵🇹 PT</option>
+      <option value="ar">🇸🇦 AR</option>
+    </select>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-parallax-bg" id="heroBg"></div>
+  <div class="hero-text">
+    <div class="hero-badge" id="hero-badge">+ de 10 ans · 8 000+ artisans</div>
+    <h1 id="hero-h1">Travaillez <em>intelligemment</em>,<br>pas seulement dur.</h1>
+    <p class="hero-desc" id="hero-desc">SmartElec Agency digitalise les artisans du bâtiment depuis plus de 10 ans. Électriciens, plombiers, maçons — nous vous aidons à obtenir plus de clients et à augmenter vos revenus.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/+2290159952445" class="btn-primary" target="_blank" id="btn-wa">💬 Démarrer sur WhatsApp</a>
+      <a href="#services" class="btn-outline" id="btn-services">Nos services</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-wrap" id="heroCard">
+      <img src="https://images.unsplash.com/photo-1621905251189-08b45249b0c3?w=800&q=80" alt="Électricien professionnel" onerror="this.src='https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80'">
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num" id="stat1">8 000+</div><div class="stat-label" id="stat1l">Artisans aidés</div></div>
+      <div class="stat-item"><div class="stat-num" id="stat2">10 ans</div><div class="stat-label" id="stat2l">D'expérience</div></div>
+      <div class="stat-item"><div class="stat-num" id="stat3">4</div><div class="stat-label" id="stat3l">Métiers couverts</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="stats-band-grid">
+    <div><div class="sb-num" id="sb1">8 000+</div><div class="sb-label" id="sb1l">Artisans accompagnés</div></div>
+    <div><div class="sb-num" id="sb2">10 ans</div><div class="sb-label" id="sb2l">D'expertise digitale</div></div>
+    <div><div class="sb-num" id="sb3">4</div><div class="sb-label" id="sb3l">Métiers couverts</div></div>
+    <div><div class="sb-num" id="sb4">100%</div><div class="sb-label" id="sb4l">Résultats concrets</div></div>
+  </div>
+</div>
+
+<!-- PROBLÈME — PARALLAX -->
+<div class="parallax-banner reveal" id="probleme">
+  <div class="pb-bg" id="pbBg"></div>
+  <div class="pb-overlay"></div>
+  <div class="pb-content">
+    <span class="section-tag" id="prob-tag">Le problème</span>
+    <h2 class="section-title" id="prob-title">Être compétent sur le terrain ne suffit plus.</h2>
+    <p class="section-sub" id="prob-sub">Les clients cherchent leurs artisans en ligne. Sans présence digitale, vous perdez des contrats chaque jour.</p>
+    <div class="problem-points">
+      <div class="problem-point reveal"><div class="icon">👁️</div><div><h4 id="p1t">Invisibilité en ligne</h4><p id="p1p">Vos clients cherchent sur Facebook, Google, WhatsApp — et ne vous trouvent pas.</p></div></div>
+      <div class="problem-point reveal"><div class="icon">📉</div><div><h4 id="p2t">Opportunités perdues</h4><p id="p2p">Des contrats partent chez des concurrents mieux présentés, parfois moins compétents.</p></div></div>
+      <div class="problem-point reveal"><div class="icon">🤝</div><div><h4 id="p3t">Image non professionnelle</h4><p id="p3p">Sans outils adaptés, difficile d'inspirer confiance et de décrocher de gros chantiers.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MÉTIERS -->
+<section class="metiers" id="metiers">
+  <div class="center reveal">
+    <span class="section-tag" id="met-tag">Nos métiers</span>
+    <h2 class="section-title" id="met-title">Tous les artisans du bâtiment</h2>
+    <p class="section-sub" id="met-sub">Électricien, plombier, maçon ou tout autre professionnel du bâtiment — nous avons une solution pour vous.</p>
+  </div>
+  <div class="metiers-grid">
+    <div class="metier-card reveal">
+      <img src="https://images.unsplash.com/photo-1621905251189-08b45249b0c3?w=600&q=80" alt="Électricien" onerror="this.src='https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80'">
+      <div class="metier-card-body"><h3 id="m1">⚡ Électriciens</h3><p id="m1p">Installation, câblage, dépannage, solaire… valorisez votre expertise et attirez des clients premium.</p><span class="metier-tag" id="m1t">INSTALLATION · DÉPANNAGE</span></div>
+    </div>
+    <div class="metier-card reveal">
+      <!-- Image plombier corrigée : plombier sur tuyau -->
+      <img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=600&q=80" alt="Plombier travaillant sur tuyau" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80'">
+      <div class="metier-card-body"><h3 id="m2">🔧 Plombiers</h3><p id="m2p">Réparations, canalisations, chauffe-eau… montrez vos réalisations et recevez plus de demandes.</p><span class="metier-tag" id="m2t">SANITAIRE · RÉPARATION</span></div>
+    </div>
+    <div class="metier-card reveal">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt="Maçon construction">
+      <div class="metier-card-body"><h3 id="m3">🧱 Maçons & Construction</h3><p id="m3p">Gros œuvre, carrelage, peinture… créez une vitrine digitale qui reflète la qualité de votre travail.</p><span class="metier-tag" id="m3t">GROS ŒUVRE · FINITION</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES — PARALLAX -->
+<section class="services" id="services">
+  <div class="svc-solid"></div>
+  <div class="svc-bg" id="svcBg"></div>
+  <div class="services-inner">
+    <span class="section-tag" id="svc-tag">Nos services</span>
+    <h2 class="section-title" id="svc-title">Des solutions concrètes pour évoluer</h2>
+    <p class="section-sub" id="svc-sub">Cliquez sur un service pour voir ce que vous allez recevoir et démarrer votre demande.</p>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">📄</div>
+        <h3>CV Professionnel</h3>
+        <p>Un CV soigné adapté à votre métier pour décrocher des contrats importants.</p>
+        <ul class="service-details"><li>CV personnalisé selon votre métier</li><li>Mise en valeur de vos compétences et chantiers</li><li>Format professionnel prêt à envoyer</li><li>Livré en 48h, modifiable à vie</li></ul>
+        <button class="btn-service" onclick="openModal('cv')">📋 Créer mon CV maintenant</button>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📱</div>
+        <h3>Mise en place digitale</h3>
+        <p>Tous vos outils en ligne configurés pour être trouvé par vos clients.</p>
+        <ul class="service-details"><li>Page Facebook professionnelle complète</li><li>WhatsApp Business avec message d'accueil automatique</li><li>Fiche Google Maps pour apparaître en recherche locale</li><li>Kit : bio + 5 premiers posts rédigés pour vous</li></ul>
+        <button class="btn-service" onclick="openModal('digital')">📱 Je veux ce service</button>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">✨</div>
+        <h3>Image professionnelle</h3>
+        <p>Une identité visuelle complète pour inspirer confiance et vous démarquer.</p>
+        <ul class="service-details"><li>Logo personnalisé à votre nom et métier</li><li>Modèle de devis professionnel prêt à remplir</li><li>Carte de visite digitale à partager sur WhatsApp</li><li>3 modèles de posts + photo de couverture Facebook</li></ul>
+        <button class="btn-service" onclick="openModal('image')">✨ Améliorer mon image</button>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🤖</div>
+        <h3>Formation Intelligence Artificielle</h3>
+        <p>Maîtrisez les outils IA pour gagner du temps et mieux communiquer.</p>
+        <ul class="service-details"><li>Rédiger vos messages et devis clients en 2 minutes</li><li>Créer des posts Facebook attractifs pour votre métier</li><li>Répondre aux objections des clients difficiles</li><li>Créer des visuels sans designer</li><li>Formation via WhatsApp, à votre rythme, en français</li></ul>
+        <button class="btn-service" onclick="openModal('ia')">🤖 M'inscrire à la formation</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSUS -->
+<section class="process" id="processus">
+  <div class="center reveal">
+    <span class="section-tag" id="proc-tag">Comment ça marche</span>
+    <h2 class="section-title" id="proc-title">4 étapes simples</h2>
+    <p class="section-sub" id="proc-sub">Pas besoin d'être expert en informatique. Nous gérons tout pour vous.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal"><div class="step-num">1</div><h4 id="st1t">Contact WhatsApp</h4><p id="st1p">Vous nous écrivez. On discute de votre métier et vos objectifs.</p></div>
+    <div class="step reveal"><div class="step-num">2</div><h4 id="st2t">Diagnostic gratuit</h4><p id="st2p">On analyse votre situation et propose le meilleur plan d'action.</p></div>
+    <div class="step reveal"><div class="step-num">3</div><h4 id="st3t">Mise en place</h4><p id="st3p">On crée et configure tous vos outils digitaux rapidement.</p></div>
+    <div class="step reveal"><div class="step-num">4</div><h4 id="st4t">Résultats</h4><p id="st4p">Vous attirez plus de clients et développez votre activité.</p></div>
+  </div>
+</section>
+
+<!-- CONTRATS — PARALLAX -->
+<section class="contrats" id="contrats">
+  <div class="ctr-solid"></div>
+  <div class="ctr-bg" id="ctrBg"></div>
+  <div class="contrats-inner">
+    <span class="section-tag" id="ctr-tag">Preuves de résultats</span>
+    <h2 class="section-title" id="ctr-title">Des artisans qui ont décroché de gros contrats grâce à nous</h2>
+    <p class="section-sub" id="ctr-sub">En 10 ans, plus de 8 000 artisans ont transformé leur activité. Voici quelques contrats obtenus après notre accompagnement.</p>
+    <div class="contrats-grid">
+      <div class="contrat-card reveal"><div class="contrat-img"><img src="https://images.unsplash.com/photo-1621905251189-08b45249b0c3?w=500&q=80" alt="Électricité" onerror="this.src='https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=500&q=80'"><span class="contrat-badge">⚡ Électricité</span></div><div class="contrat-body"><h4>Installation électrique — Immeuble R+4</h4><div class="montant">4 500 000 FCFA</div><p>Décroché 3 semaines après la création de son CV professionnel et sa page Facebook.</p><span class="artisan-tag">Kofi A. — Lomé, Togo</span></div></div>
+      <div class="contrat-card reveal"><div class="contrat-img"><img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=500&q=80" alt="Plomberie" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80'"><span class="contrat-badge">🔧 Plomberie</span></div><div class="contrat-body"><h4>Plomberie complète — Résidence 12 appartements</h4><div class="montant">6 200 000 FCFA</div><p>Client trouvé via Google Maps après configuration de la fiche locale par notre équipe.</p><span class="artisan-tag">Moussa S. — Cotonou, Bénin</span></div></div>
+      <div class="contrat-card reveal"><div class="contrat-img"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=500&q=80" alt="Construction"><span class="contrat-badge">🧱 Maçonnerie</span></div><div class="contrat-body"><h4>Construction villa — Porto-Novo</h4><div class="montant">12 000 000 FCFA</div><p>Signé grâce au devis professionnel et au dossier de présentation créés par SmartElec.</p><span class="artisan-tag">Brice D. — Porto-Novo, Bénin</span></div></div>
+      <div class="contrat-card reveal"><div class="contrat-img"><img src="https://images.unsplash.com/photo-1621905251189-08b45249b0c3?w=500&q=80" alt="Solaire" onerror="this.src='https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=500&q=80'"><span class="contrat-badge">☀️ Solaire</span></div><div class="contrat-body"><h4>Panneaux solaires — Entreprise industrielle</h4><div class="montant">8 800 000 FCFA</div><p>L'image professionnelle a convaincu un directeur de lui confier le chantier.</p><span class="artisan-tag">Ibrahim K. — Abidjan, CI</span></div></div>
+      <div class="contrat-card reveal"><div class="contrat-img"><img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=500&q=80" alt="Rénovation" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80'"><span class="contrat-badge">🏠 Rénovation</span></div><div class="contrat-body"><h4>Rénovation complète — Hôtel 20 chambres</h4><div class="montant">9 500 000 FCFA</div><p>Trouvé via WhatsApp Business après la mise en place de son catalogue de services.</p><span class="artisan-tag">Ama K. — Dakar, Sénégal</span></div></div>
+      <div class="contrat-card reveal"><div class="contrat-img"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=500&q=80" alt="Construction école"><span class="contrat-badge">🏗️ Construction</span></div><div class="contrat-body"><h4>Gros œuvre — École privée</h4><div class="montant">18 000 000 FCFA</div><p>Sa page Facebook a généré une demande directe d'un promoteur immobilier.</p><span class="artisan-tag">Salif T. — Ouagadougou, BF</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="temoignages" id="temoignages">
+  <div class="center reveal">
+    <span class="section-tag" id="temo-tag">Témoignages</span>
+    <h2 class="section-title" id="temo-title">Ce que disent nos artisans</h2>
+    <p class="section-sub" id="temo-sub">Sélectionnez un service pour lire les témoignages correspondants.</p>
+  </div>
+  <div class="temo-tabs">
+    <div class="temo-tab active" id="tab-cv-btn" onclick="switchTab('cv',this)">📄 CV Professionnel</div>
+    <div class="temo-tab" id="tab-dig-btn" onclick="switchTab('dig',this)">📱 Mise en place digitale</div>
+    <div class="temo-tab" id="tab-img-btn" onclick="switchTab('img',this)">✨ Image professionnelle</div>
+    <div class="temo-tab" id="tab-ia-btn" onclick="switchTab('aia',this)">🤖 Formation IA</div>
+  </div>
+  <div class="temo-panel active" id="tab-cv">
+    <div class="temo-card"><span class="temo-service-badge">📄 CV Professionnel</span><div class="stars">★★★★★</div><p>"Avant SmartElec, je n'avais qu'un bout de papier froissé. Aujourd'hui j'ai un vrai CV professionnel. En 2 semaines j'ai décroché un contrat de 4,5 millions FCFA."</p><div class="temo-author"><div class="author-avatar">KA</div><div><div class="author-name">Kofi Amegbo</div><div class="author-job">Électricien — Lomé</div></div></div></div>
+    <div class="temo-card"><span class="temo-service-badge">📄 CV Professionnel</span><div class="stars">★★★★★</div><p>"Mon CV a impressionné un directeur lors d'un appel d'offres. J'ai été retenu parmi 8 artisans. Jamais je n'aurais pensé qu'un document pouvait changer autant les choses."</p><div class="temo-author"><div class="author-avatar">FS</div><div><div class="author-name">François Sossa</div><div class="author-job">Plombier — Porto-Novo</div></div></div></div>
+    <div class="temo-card"><span class="temo-service-badge">📄 CV Professionnel</span><div class="stars">★★★★★</div><p>"Le CV que SmartElec m'a créé reflète vraiment mon travail. J'ai signé 3 contrats importants en moins d'un mois. Les clients me prennent au sérieux maintenant."</p><div class="temo-author"><div class="author-avatar">BD</div><div><div class="author-name">Brice Dossou</div><div class="author-job">Maçon — Cotonou</div></div></div></div>
+  </div>
+  <div class="temo-panel" id="tab-dig">
+    <div class="temo-card"><span class="temo-service-badge">📱 Mise en place digitale</span><div class="stars">★★★★★</div><p>"Ma fiche Google Maps m'a apporté un client qui cherchait un plombier dans son quartier. Il m'a appelé directement. Je n'avais rien fait — juste être visible."</p><div class="temo-author"><div class="author-avatar">MS</div><div><div class="author-name">Moussa Sawadogo</div><div class="author-job">Plombier — Cotonou</div></div></div></div>
+    <div class="temo-card"><span class="temo-service-badge">📱 Mise en place digitale</span><div class="stars">★★★★★</div><p>"Mon WhatsApp Business avec le message d'accueil automatique donne une image très professionnelle. Les clients me font confiance avant même qu'on se parle."</p><div class="temo-author"><div class="author-avatar">AK</div><div><div class="author-name">Ama Koffi</div><div class="author-job">Électricienne — Lomé</div></div></div></div>
+    <div class="temo-card"><span class="temo-service-badge">📱 Mise en place digitale</span><div class="stars">★★★★★</div><p>"Ma page Facebook ramène des clients organiquement. Des gens qui ne me connaissaient pas me contactent parce qu'ils ont vu mes posts. SmartElec a tout mis en place."</p><div class="temo-author"><div class="author-avatar">ST</div><div><div class="author-name">Salif Traoré</div><div class="author-job">Maçon — Abidjan</div></div></div></div>
+  </div>
+  <div class="temo-panel" id="tab-img">
+    <div class="temo-card"><span class="temo-service-badge">✨ Image professionnelle</span><div class="stars">★★★★★</div><p>"Mon logo et ma carte de visite digitale ont tout changé. J'ai augmenté mes tarifs de 30% sans perdre de clients. Les gens me voient comme une vraie entreprise."</p><div class="temo-author"><div class="author-avatar">IK</div><div><div class="author-name">Ibrahim Koné</div><div class="author-job">Électricien — Abidjan</div></div></div></div>
+    <div class="temo-card"><span class="temo-service-badge">✨ Image professionnelle</span><div class="stars">★★★★★</div><p>"Le modèle de devis professionnel a été un game-changer. Mes clients signent plus vite parce que tout est clair et bien présenté. Merci SmartElec !"</p><div class="temo-author"><div class="author-avatar">ND</div><div><div class="author-name">Nadia Diallo</div><div class="author-job">Peintre — Dakar</div></div></div></div>
+    <div class="temo-card"><span class="temo-service-badge">✨ Image professionnelle</span><div class="stars">★★★★★</div><p>"Des clients m'ont dit : 'on vous a choisi parce que vous sembliez le plus professionnel'. Ma photo de couverture et mon logo font vraiment la différence."</p><div class="temo-author"><div class="author-avatar">RB</div><div><div class="author-name">Robert Bah</div><div class="author-job">Carreleur — Cotonou</div></div></div></div>
+  </div>
+  <div class="temo-panel" id="tab-aia">
+    <div class="temo-card"><span class="temo-service-badge">🤖 Formation IA</span><div class="stars">★★★★★</div><p>"Je ne savais même pas ce qu'était ChatGPT. Après la formation SmartElec, je rédige mes messages clients en 2 minutes. Je passe plus de temps sur mes chantiers."</p><div class="temo-author"><div class="author-avatar">PK</div><div><div class="author-name">Paul Kpedo</div><div class="author-job">Électricien — Porto-Novo</div></div></div></div>
+    <div class="temo-card"><span class="temo-service-badge">🤖 Formation IA</span><div class="stars">★★★★★</div><p>"Je crée mes posts Facebook moi-même maintenant. Je n'ai plus besoin de payer quelqu'un pour ça. Et mes posts attirent vraiment des clients !"</p><div class="temo-author"><div class="author-avatar">AM</div><div><div class="author-name">Aïcha Maïga</div><div class="author-job">Plombière — Bamako</div></div></div></div>
+    <div class="temo-card"><span class="temo-service-badge">🤖 Formation IA</span><div class="stars">★★★★★</div><p>"L'IA m'a aidé à rédiger une offre commerciale pour un gros client. J'ai obtenu le contrat. Sans SmartElec, je n'aurais jamais su comment présenter ça."</p><div class="temo-author"><div class="author-avatar">CL</div><div><div class="author-name">Christophe Loko</div><div class="author-job">Maçon — Lomé</div></div></div></div>
+  </div>
+</section>
+
+<!-- CTA — PARALLAX -->
+<div class="cta-banner">
+  <div class="cta-solid"></div>
+  <div class="cta-bg" id="ctaBg"></div>
+  <div class="cta-inner reveal">
+    <h2 id="cta-title">Prêt à travailler <em style="color:var(--blue-light);font-style:normal;">intelligemment</em> ?</h2>
+    <p id="cta-p">Rejoignez les 8 000+ artisans qui ont transformé leur activité. Contactez-nous — gratuit et sans engagement.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/+2290159952445" class="btn-whatsapp" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.558 4.112 1.531 5.836L.057 23.986l6.305-1.654A11.938 11.938 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.893 9.893 0 01-5.035-1.379l-.361-.214-3.741.981.999-3.648-.235-.374A9.856 9.856 0 012.106 12C2.106 6.578 6.578 2.106 12 2.106c5.423 0 9.894 4.472 9.894 9.894 0 5.423-4.471 9.894-9.894 9.894z"/></svg>
+        <span id="btn-wa2">Nous rejoindre sur WhatsApp</span>
+      </a>
+      <a href="tel:+2290159952445" class="btn-tel" id="btn-tel">📞 +229 01 59 95 24 45</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="reveal-left">
+      <span class="section-tag" id="ct-tag">Nous contacter</span>
+      <div class="contact-info">
+        <h2 id="ct-title">Parlons de votre projet</h2>
+        <p id="ct-p">Des questions ? Prêt à démarrer ? Contactez-nous directement.</p>
+      </div>
+      <div class="contact-items">
+        <div class="contact-item"><div class="ci-icon">💬</div><div><h5 id="ct1t">WhatsApp</h5><a href="https://wa.me/+2290159952445" target="_blank" id="ct1a">Écrire maintenant — +229 01 59 95 24 45</a></div></div>
+        <div class="contact-item"><div class="ci-icon">📞</div><div><h5 id="ct2t">Téléphone</h5><a href="tel:+2290159952445">+229 01 59 95 24 45</a></div></div>
+        <div class="contact-item"><div class="ci-icon">🌍</div><div><h5 id="ct3t">Zone d'intervention</h5><span id="ct3v">Bénin & toute l'Afrique francophone</span></div></div>
+        <div class="contact-item"><div class="ci-icon">⏰</div><div><h5 id="ct4t">Disponibilité</h5><span id="ct4v">Lundi – Samedi · 8h à 20h</span></div></div>
+      </div>
+    </div>
+    <div class="contact-visual reveal-right">
+      <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=700&q=80" alt="Équipe professionnelle" onerror="this.src='https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80'">
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div><div class="footer-logo">Smart<span>Elec</span> Agency</div><div class="footer-tagline" id="foot-tag">Digitalisation des artisans du bâtiment depuis 2014</div></div>
+    <div class="footer-links">
+      <a href="#metiers" id="fl-met">Métiers</a>
+      <a href="#services" id="fl-svc">Services</a>
+      <a href="#contrats" id="fl-ctr">Contrats</a>
+      <a href="#temoignages" id="fl-temo">Témoignages</a>
+      <a href="https://wa.me/+2290159952445" target="_blank">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p id="foot-copy">© 2025 SmartElec Agency. Tous droits réservés.</p>
+    <p id="foot-copy2">Travailler intelligemment, pas seulement dur.</p>
+  </div>
+</footer>
+
+<!-- MODALS (inchangés, identiques à la version précédente) -->
+<div class="modal-overlay" id="modal-cv">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('cv')">✕</button>
+    <h2>📄 Créer mon CV Professionnel</h2>
+    <p class="modal-sub">Remplissez le formulaire. Nous créons votre CV personnalisé et vous le livrons sous 48h.</p>
+    <div class="modal-body-info"><h4>Ce que vous recevrez :</h4><ul><li>CV adapté à votre métier spécifique</li><li>Mise en valeur de vos compétences et chantiers</li><li>Format professionnel prêt à envoyer</li><li>Livré en 48h, modifiable à vie</li></ul></div>
+    <form onsubmit="submitCV(event)">
+      <div class="form-row"><div class="form-group"><label>Nom complet *</label><input type="text" id="cv-nom" placeholder="Ex: Kofi Amegbo" required></div><div class="form-group"><label>Votre métier *</label><select id="cv-metier" required><option value="">Choisir votre métier</option><option>Électricien</option><option>Plombier</option><option>Maçon</option><option>Carreleur</option><option>Peintre</option><option>Menuisier</option><option>Soudeur</option><option>Autre</option></select></div></div>
+      <div class="form-row"><div class="form-group"><label>Années d'expérience *</label><input type="text" id="cv-exp" placeholder="Ex: 8 ans" required></div><div class="form-group"><label>Ville / Pays *</label><input type="text" id="cv-ville" placeholder="Ex: Cotonou, Bénin" required></div></div>
+      <div class="form-group"><label>Vos principales compétences *</label><textarea id="cv-competences" placeholder="Ex: Installation tableau électrique, câblage, dépannage, panneaux solaires…" required></textarea></div>
+      <div class="form-group"><label>Vos chantiers / réalisations importantes</label><textarea id="cv-chantiers" placeholder="Ex: Installation électrique villa 5 pièces, immeuble R+3…"></textarea></div>
+      <div class="form-group"><label>Votre numéro WhatsApp *</label><input type="tel" id="cv-tel" placeholder="+229 XX XX XX XX" required></div>
+      <button type="submit" class="btn-submit">💬 Envoyer ma demande sur WhatsApp</button>
+    </form>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-digital">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('digital')">✕</button>
+    <h2>📱 Mise en place digitale</h2>
+    <p class="modal-sub">Choisissez comment vous souhaitez démarrer ce service.</p>
+    <div class="modal-body-info"><h4>Ce que vous obtenez :</h4><ul><li>Page Facebook professionnelle complète (bio, photo, horaires)</li><li>WhatsApp Business avec message d'accueil automatique et catalogue</li><li>Fiche Google Maps pour apparaître en recherche locale</li><li>Kit de démarrage : bio + 5 premiers posts rédigés pour vous</li></ul></div>
+    <div class="modal-wa-only"><a href="https://wa.me/+2290159952445?text=Bonjour%20SmartElec%20Agency%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20la%20mise%20en%20place%20digitale%20(Facebook%2C%20WhatsApp%20Business%2C%20Google)." class="wa-option" target="_blank"><div class="wo-icon" style="background:#E8F5E9;">💬</div><div><h5>Écrire sur WhatsApp</h5><p>Message pré-rédigé — cliquez et envoyez directement</p></div></a><a href="tel:+2290159952445" class="wa-option"><div class="wo-icon" style="background:#E3F2FD;">📞</div><div><h5>Appeler directement</h5><p>+229 01 59 95 24 45</p></div></a></div>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-image">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('image')">✕</button>
+    <h2>✨ Image professionnelle</h2>
+    <p class="modal-sub">Dites-nous votre métier et nous créons une identité visuelle complète pour vous démarquer.</p>
+    <div class="modal-body-info"><h4>Ce que vous recevrez :</h4><ul><li>Logo personnalisé à votre nom et votre métier</li><li>Modèle de devis professionnel prêt à remplir</li><li>Carte de visite digitale à partager sur WhatsApp</li><li>3 modèles de posts + photo de couverture Facebook</li></ul></div>
+    <div class="modal-wa-only"><a href="https://wa.me/+2290159952445?text=Bonjour%20SmartElec%20Agency%2C%20je%20voudrais%20am%C3%A9liorer%20mon%20image%20professionnelle%20(logo%2C%20devis%2C%20carte%20de%20visite%20digitale)." class="wa-option" target="_blank"><div class="wo-icon" style="background:#E8F5E9;">💬</div><div><h5>Démarrer sur WhatsApp</h5><p>Envoyez votre demande — réponse rapide garantie</p></div></a><a href="tel:+2290159952445" class="wa-option"><div class="wo-icon" style="background:#E3F2FD;">📞</div><div><h5>Appeler maintenant</h5><p>+229 01 59 95 24 45</p></div></a></div>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-ia">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('ia')">✕</button>
+    <h2>🤖 Formation Intelligence Artificielle</h2>
+    <p class="modal-sub">Apprenez à utiliser l'IA pour gagner du temps et mieux communiquer — adapté à votre métier.</p>
+    <div class="modal-body-info"><h4>Ce que vous apprendrez :</h4><ul><li>Rédiger vos messages et devis clients en 2 minutes</li><li>Créer des posts Facebook attractifs pour votre métier</li><li>Répondre aux objections des clients difficiles</li><li>Générer des descriptions de chantiers et réalisations</li><li>Créer des visuels pour vos réseaux sans designer</li><li>Formation via WhatsApp, à votre rythme, en français</li></ul></div>
+    <div class="modal-wa-only"><a href="https://wa.me/+2290159952445?text=Bonjour%20SmartElec%20Agency%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20la%20formation%20Intelligence%20Artificielle%20pour%20mon%20activit%C3%A9." class="wa-option" target="_blank"><div class="wo-icon" style="background:#E8F5E9;">💬</div><div><h5>S'inscrire via WhatsApp</h5><p>Cliquez pour envoyer votre demande d'inscription</p></div></a><a href="tel:+2290159952445" class="wa-option"><div class="wo-icon" style="background:#E3F2FD;">📞</div><div><h5>Appeler pour en savoir plus</h5><p>+229 01 59 95 24 45</p></div></a></div>
+  </div>
+</div>
+
+<script>
+// ── Menu hamburger
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+
+// ── Modals
+function openModal(id){document.getElementById('modal-'+id).classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(id){document.getElementById('modal-'+id).classList.remove('open');document.body.style.overflow='';}
+document.querySelectorAll('.modal-overlay').forEach(o=>{o.addEventListener('click',function(e){if(e.target===this){this.classList.remove('open');document.body.style.overflow='';}});});
+
+// ── Submit CV → WhatsApp
+function submitCV(e){
+  e.preventDefault();
+  const nom=document.getElementById('cv-nom').value,metier=document.getElementById('cv-metier').value,exp=document.getElementById('cv-exp').value,ville=document.getElementById('cv-ville').value,comp=document.getElementById('cv-competences').value,chan=document.getElementById('cv-chantiers').value,tel=document.getElementById('cv-tel').value;
+  const msg=`Bonjour SmartElec Agency, je souhaite créer mon CV professionnel.%0A%0A- Nom : ${encodeURIComponent(nom)}%0A- Métier : ${encodeURIComponent(metier)}%0A- Expérience : ${encodeURIComponent(exp)}%0A- Ville : ${encodeURIComponent(ville)}%0A- Compétences : ${encodeURIComponent(comp)}%0A- Chantiers : ${encodeURIComponent(chan||'Non précisé')}%0A- WhatsApp : ${encodeURIComponent(tel)}`;
+  window.open('https://wa.me/+2290159952445?text='+msg,'_blank');
+}
+
+// ── Onglets témoignages
+function switchTab(id,el){
+  document.querySelectorAll('.temo-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.temo-panel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+}
+
+// ── PARALLAX SCROLL
+function onScroll(){
+  const sy = window.scrollY;
+  // Hero bg subtle
+  const hbg = document.getElementById('heroBg');
+  if(hbg) hbg.style.transform = `translateY(${sy*0.25}px)`;
+  // Hero card tilt
+  const hc = document.getElementById('heroCard');
+  if(hc) hc.style.transform = `translateY(${sy*0.04}px)`;
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+
+// ── SCROLL REVEAL
+const revealEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});
+},{threshold:0.12});
+revealEls.forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
